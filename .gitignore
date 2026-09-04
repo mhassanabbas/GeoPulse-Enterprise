@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+*.user
+*.csproj.user
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db

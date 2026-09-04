@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GeoPulse SignalR Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+</head>
+<body>
+    <h2>GeoPulse Alert Listener</h2>
+    <p>Zone ID: <input id="zoneId" value="test-zone-1" /></p>
+    <button onclick="joinZone()">Join Zone</button>
+    <ul id="log"></ul>
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7139/hubs/alerts")
+            .build();
+
+        connection.on("ReceiveAlert", (data) => {
+            const li = document.createElement("li");
+            li.textContent = JSON.stringify(data);
+            document.getElementById("log").appendChild(li);
+        });
+
+        connection.start()
+            .then(() => console.log("Connected"))
+            .catch(err => console.error("Connection failed:", err));
+
+        function joinZone() {
+            const zoneId = document.getElementById("zoneId").value;
+            connection.invoke("JoinZoneGroup", zoneId)
+                .then(() => console.log("Joined group:", zoneId))
+                .catch(err => console.error("Join failed:", err));
+        }
+    </script>
+</body>
+</html>

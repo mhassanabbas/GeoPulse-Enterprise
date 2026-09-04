@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GeoPulse.API/GeoPulse.API.csproj" />
+  <Project Path="GeoPulse.Application/GeoPulse.Application.csproj" />
+  <Project Path="GeoPulse.Domain/GeoPulse.Domain.csproj" />
+  <Project Path="GeoPulse.Infrastructure/GeoPulse.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pymongo==4.8.0
+numpy==2.1.1
+# Note: pandas is intentionally NOT listed here. api.py (the deployed
+# service) doesn't use it — only load_data.py does, and that's a one-time
+# local script for loading the CSV into MongoDB, not part of the live
+# server. Run `pip install pandas pymongo` separately on your own machine
+# when you need to (re)run load_data.py.
