@@ -333,13 +333,13 @@
   // ---------- map ----------
   const map = L.map('map', { zoomControl:false, attributionControl:false }).setView([33.7, 73.05], 11);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 19
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16
   }).addTo(map);
 
   L.control.zoom({ position:'topleft' }).addTo(map);
   L.control.attribution({ position:'bottomright', prefix:false })
-    .addAttribution('&copy; OpenStreetMap &copy; CARTO').addTo(map);
+    .addAttribution('Tiles &copy; Esri').addTo(map);
 
   function stationIcon(){
     return L.divIcon({
