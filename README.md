@@ -6,7 +6,10 @@ A real-time geospatial weather alerting platform. Draw a zone on a map, set a ru
 
 Built as a portfolio project combining two real skill areas: backend software engineering (.NET / C#) and applied weather data science (Python).
 
-**Live demo:** _add your deployed Render URL here once live_
+**Live demo:** [geopulse-enterprise-2.onrender.com](https://geopulse-enterprise-2.onrender.com) — click "Launch Dashboard" for the live interactive map
+
+> ⏳ Backend services are on free-tier hosting and may take ~30-60 seconds to wake up if nobody's visited recently — that's normal, not broken.
+
 
 ---
 
